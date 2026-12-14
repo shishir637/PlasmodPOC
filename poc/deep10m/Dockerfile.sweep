@@ -1,0 +1,4 @@
+# Adds a DEEP-10M sweep driver (batches of 500, ef sweep) on top of plasmod:bench.
+FROM plasmod:bench
+COPY deepbench.go /src/src/cmd/deepbench/main.go
+RUN go build -buildvcs=false -mod=readonly -trimpath -tags retrieval -o /src/bin/deepbench ./src/cmd/deepbench

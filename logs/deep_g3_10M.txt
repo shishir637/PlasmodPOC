@@ -1,0 +1,19 @@
+[plugin] mode=0 (NONE)
+[G3 Plasmod] indexed=10000000 queries=10000 dim=96
+[INFO /src/cpp/vendor/src/index/index_factory.cc:55] [KNOWHERE][Create][plasmod-benchma] use key HNSW_fp32 to create knowhere index HNSW with version 5
+[INFO /src/cpp/vendor/include/knowhere/comp/thread_pool.h:193] [KNOWHERE][InitGlobalSearchThreadPool][plasmod-benchma] Init global search thread pool, size=22
+[INFO /src/cpp/vendor/include/knowhere/comp/thread_pool.h:185] [KNOWHERE][InitGlobalBuildThreadPool][plasmod-benchma] Init global build thread pool, size=22
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][plasmod-benchma] HNSW build progress: 00%
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][plasmod-benchma] HNSW build progress: 10%
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][plasmod-benchma] HNSW build progress: 20%
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][plasmod-benchma] HNSW build progress: 30%
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][plasmod-benchma] HNSW build progress: 40%
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][plasmod-benchma] HNSW build progress: 50%
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][plasmod-benchma] HNSW build progress: 60%
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][plasmod-benchma] HNSW build progress: 70%
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][plasmod-benchma] HNSW build progress: 80%
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][plasmod-benchma] HNSW build progress: 90%
+[INFO /src/cpp/vendor/src/common/comp/time_recorder.cc:49] [KNOWHERE][PrintTimeRecord][plasmod-benchma] Building HNSW cost: graph build (2018435.503914 ms)
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:183] [KNOWHERE][Add][plasmod-benchma] there are 272 points can not be reached
+[INFO /src/cpp/vendor/src/common/comp/time_recorder.cc:49] [KNOWHERE][PrintTimeRecord][plasmod-benchma] Building HNSW cost: graph repair (8614.619850 ms)
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:193] [KNOWHERE][Add][plasmod-benchma] HNSW built with #points num:10000000 #M:16 #max level:6 #ef_construction:256 #dim:96

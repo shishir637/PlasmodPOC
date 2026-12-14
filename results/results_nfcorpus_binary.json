@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "dataset": "BEIR/nfcorpus",
+    "model": "BAAI/bge-small-en-v1.5",
+    "dim": 384,
+    "n_docs": 3633,
+    "n_queries": 3237,
+    "batch_size": 500,
+    "serial_n": 1000,
+    "top_k": 10,
+    "params": "repo defaults",
+    "transport": "binary",
+    "url": "http://127.0.0.1:8080",
+    "exact_ndcg_at_10_test": 0.3397,
+    "started": "2026-12-14T02:14:47"
+  },
+  "results": [
+    {
+      "index": "HNSW",
+      "transport": "binary-rpc",
+      "segment_id": "nfcbin_hnsw_1797214487",
+      "params": {},
+      "build_status": 200,
+      "build_ms": 202.37,
+      "build_ms_client": 236.61,
+      "build_response": {
+        "elapsed_ms": 202.373,
+        "index_type": "HNSW",
+        "ingested": 3633,
+        "segment_id": "nfcbin_hnsw_1797214487",
+        "status": "ok",
+        "vector_dim": 384
+      },
+      "batch_ms": 136.24,
+      "batch_qps": 23758.74,
+      "batch_errors": 0,
+      "serial_ms": 638.91,
+      "serial_qps": 5066.43,
+      "serial_mean_ms_per_query": 0.1974,
+      "serial_recall_at_10": 0.986,
+      "request_latency_ms": {
+        "mean": 1.2414,
+        "p50": 1.1438,
+        "p95": 1.8324,
+        "p99": 2.5729,
+        "n": 1000,
+        "qps": 805.56
+      },
+      "recall_at_10": 0.986,
+      "ndcg_at_10_test": 0.3394,
+      "queries_answered": 3237
+    },
+    {
+      "index": "IVF_FLAT",
+      "transport": "binary-rpc",
+      "segment_id": "nfcbin_ivf_flat_1797214489",
+      "params": {},
+      "build_status": 200,
+      "build_ms": 111.57,
+      "build_ms_client": 121.9,
+      "build_response": {
+        "elapsed_ms": 111.569,
+        "index_type": "IVF_FLAT",
+        "ingested": 3633,
+        "segment_id": "nfcbin_ivf_flat_1797214489",
+        "status": "ok",
+        "vector_dim": 384
+      },
+      "batch_ms": 125.69,
+      "batch_qps": 25753.84,
+      "batch_errors": 0,
+      "serial_ms": 406.57,
+      "serial_qps": 7961.74,
+      "serial_mean_ms_per_query": 0.1256,
+      "serial_recall_at_10": 0.947,
+      "request_latency_ms": {
+        "mean": 1.2133,
+        "p50": 1.1166,
+        "p95": 1.8342,
+        "p99": 2.2695,
+        "n": 1000,
+        "qps": 824.21
+      },
+      "recall_at_10": 0.9466,
+      "ndcg_at_10_test": 0.3294,
+      "queries_answered": 3237
+    },
+    {
+      "index": "IVF_PQ",
+      "transport": "binary-rpc",
+      "segment_id": "nfcbin_ivf_pq_1797214491",
+      "params": {},
+      "build_status": 200,
+      "build_ms": 4322.41,
+      "build_ms_client": 4333.21,
+      "build_response": {
+        "elapsed_ms": 4322.41,
+        "index_type": "IVF_PQ",
+        "ingested": 3633,
+        "segment_id": "nfcbin_ivf_pq_1797214491",
+        "status": "ok",
+        "vector_dim": 384
+      },
+      "batch_ms": 227.75,
+      "batch_qps": 14213.22,
+      "batch_errors": 0,
+      "serial_ms": 7763.81,
+      "serial_qps": 416.93,
+      "serial_mean_ms_per_query": 2.3985,
+      "serial_recall_at_10": 0.874,
+      "request_latency_ms": {
+        "mean": 3.6361,
+        "p50": 3.4668,
+        "p95": 4.7811,
+        "p99": 6.3203,
+        "n": 1000,
+        "qps": 275.02
+      },
+      "recall_at_10": 0.874,
+      "ndcg_at_10_test": 0.3255,
+      "queries_answered": 3237
+    },
+    {
+      "index": "IVF_SQ8",
+      "transport": "binary-rpc",
+      "segment_id": "nfcbin_ivf_sq8_1797214508",
+      "params": {
+        "sq_type": "INT8"
+      },
+      "build_status": 200,
+      "build_ms": 104.32,
+      "build_ms_client": 129.63,
+      "build_response": {
+        "elapsed_ms": 104.316,
+        "index_type": "IVF_SQ8",
+        "ingested": 3633,
+        "segment_id": "nfcbin_ivf_sq8_1797214508",
+        "status": "ok",
+        "vector_dim": 384
+      },
+      "batch_ms": 190.78,
+      "batch_qps": 16966.93,
+      "batch_errors": 0,
+      "serial_ms": 406.42,
+      "serial_qps": 7964.58,
+      "serial_mean_ms_per_query": 0.1256,
+      "serial_recall_at_10": 0.9425,
+      "request_latency_ms": {
+        "mean": 0.8104,
+        "p50": 0.7801,
+        "p95": 1.0403,
+        "p99": 1.4015,
+        "n": 1000,
+        "qps": 1234.0
+      },
+      "recall_at_10": 0.9425,
+      "ndcg_at_10_test": 0.3288,
+      "queries_answered": 3237
+    }
+  ]
+}

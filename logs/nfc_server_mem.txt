@@ -1,0 +1,2 @@
+CONTAINER ID   NAME          CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+f7f585e66cce   plasmod-nfc   0.18%     171.8MiB / 15.34GiB   1.09%     81.3MB / 3.01MB   1.43MB / 123kB   462

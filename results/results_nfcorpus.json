@@ -1,0 +1,134 @@
+{
+  "meta": {
+    "dataset": "BEIR/nfcorpus",
+    "model": "BAAI/bge-small-en-v1.5",
+    "dim": 384,
+    "n_docs": 3633,
+    "n_queries": 3237,
+    "batch_size": 500,
+    "serial_n": 1000,
+    "top_k": 10,
+    "params": "repo defaults",
+    "url": "http://127.0.0.1:8080",
+    "exact_ndcg_at_10_test": 0.3397,
+    "started": "2026-12-14T02:06:29"
+  },
+  "results": [
+    {
+      "index": "HNSW",
+      "segment_id": "nfcorpus_hnsw_1797213989",
+      "params": {},
+      "build_status": 200,
+      "build_ms": 669.11,
+      "build_response": {
+        "direct_warm": true,
+        "index_type": "HNSW",
+        "ingested": 3633,
+        "segment_id": "nfcorpus_hnsw_1797213989",
+        "status": "ok",
+        "vector_dim": 384
+      },
+      "batch_ms": 1532.92,
+      "batch_qps": 2111.65,
+      "batch_errors": 0,
+      "serial_qps": 629.48,
+      "latency_ms": {
+        "mean": 1.1648,
+        "p50": 1.0617,
+        "p95": 1.838,
+        "p99": 2.9474,
+        "n": 1000
+      },
+      "recall_at_10": 0.9845,
+      "ndcg_at_10_test": 0.3386,
+      "queries_answered": 3237
+    },
+    {
+      "index": "IVF_FLAT",
+      "segment_id": "nfcorpus_ivf_flat_1797213994",
+      "params": {},
+      "build_status": 200,
+      "build_ms": 558.09,
+      "build_response": {
+        "direct_warm": true,
+        "index_type": "IVF_FLAT",
+        "ingested": 3633,
+        "segment_id": "nfcorpus_ivf_flat_1797213994",
+        "status": "ok",
+        "vector_dim": 384
+      },
+      "batch_ms": 1494.76,
+      "batch_qps": 2165.57,
+      "batch_errors": 0,
+      "serial_qps": 736.94,
+      "latency_ms": {
+        "mean": 0.9828,
+        "p50": 0.9029,
+        "p95": 1.4099,
+        "p99": 2.6862,
+        "n": 1000
+      },
+      "recall_at_10": 0.9466,
+      "ndcg_at_10_test": 0.3294,
+      "queries_answered": 3237
+    },
+    {
+      "index": "IVF_PQ",
+      "segment_id": "nfcorpus_ivf_pq_1797213998",
+      "params": {},
+      "build_status": 200,
+      "build_ms": 3971.65,
+      "build_response": {
+        "direct_warm": true,
+        "index_type": "IVF_PQ",
+        "ingested": 3633,
+        "segment_id": "nfcorpus_ivf_pq_1797213998",
+        "status": "ok",
+        "vector_dim": 384
+      },
+      "batch_ms": 1862.75,
+      "batch_qps": 1737.75,
+      "batch_errors": 0,
+      "serial_qps": 337.7,
+      "latency_ms": {
+        "mean": 2.593,
+        "p50": 2.4373,
+        "p95": 3.2108,
+        "p99": 4.3479,
+        "n": 1000
+      },
+      "recall_at_10": 0.874,
+      "ndcg_at_10_test": 0.3255,
+      "queries_answered": 3237
+    },
+    {
+      "index": "IVF_SQ8",
+      "segment_id": "nfcorpus_ivf_sq8_1797214008",
+      "params": {},
+      "build_status": 200,
+      "build_ms": 588.42,
+      "build_response": {
+        "direct_warm": true,
+        "index_type": "IVF_SQ8",
+        "ingested": 3633,
+        "segment_id": "nfcorpus_ivf_sq8_1797214008",
+        "status": "ok",
+        "vector_dim": 384
+      },
+      "batch_ms": 1425.67,
+      "batch_qps": 2270.51,
+      "batch_errors": 0,
+      "serial_qps": 874.52,
+      "latency_ms": {
+        "mean": 0.837,
+        "p50": 0.7198,
+        "p95": 0.9413,
+        "p99": 2.3623,
+        "n": 1000
+      },
+      "recall_at_10": 0.9425,
+      "ndcg_at_10_test": 0.3288,
+      "queries_answered": 3237
+    }
+  ]
+}

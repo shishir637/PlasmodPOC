@@ -1,0 +1,15 @@
+# Plasmod native benchmark image: their builder stage (C++ Knowhere/FAISS + Go, -tags retrieval)
+# plus their own benchmark tool (src/cmd/benchmark). Build plasmod:builder first with:
+#   docker build --target builder -t plasmod:builder https://github.com/CodeSoul-co/Plasmod.git#main
+FROM plasmod:builder
+RUN go build -buildvcs=false -mod=readonly -trimpath -tags retrieval -o /src/bin/plasmod-benchmark ./src/cmd/benchmark \
+ && cp -n /src/out/lib/* /usr/local/lib/ && ldconfig
+ENV LD_LIBRARY_PATH=/usr/local/lib:/src/cpp/build \
+    PLASMOD_LISTEN_MODE=unified \
+    PLASMOD_HTTP_ADDR=0.0.0.0:8080 \
+    PLASMOD_GRPC_ENABLED=0 \
+    PLASMOD_STORAGE=memory \
+    PLASMOD_EMBEDDER=tfidf
+WORKDIR /src
+EXPOSE 8080
+CMD ["/src/bin/plasmod-server"]

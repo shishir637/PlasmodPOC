@@ -1,0 +1,9 @@
+*.cmd text eol=crlf
+*.sh text eol=lf
+*.py text eol=lf
+*.go text eol=lf
+*.md text eol=lf
+Dockerfile* text eol=lf
+*.pptx binary
+*.mp4 binary
+*.png binary

@@ -1,0 +1,13 @@
+== ingest
+  [ingest] observation  qps=    12.3 p95=1117.469 w2v_p95=176.261 err=0
+  [ingest] tool_result  qps=    12.3 p95=1147.518 w2v_p95=185.74 err=0
+  [ingest] memory       qps=    13.0 p95=1091.441 w2v_p95=190.515 err=0
+  [ingest] state        qps=    14.5 p95=952.303 w2v_p95=148.325 err=0
+  [ingest] artifact     qps=    11.6 p95=1325.064 w2v_p95=205.712 err=0
+  [ingest] relation     qps=     8.6 p95=1604.732 w2v_p95=263.69 err=0
+== fresh
+  [fresh] rate=  10 wqps=10.4 qqps=9.99 q_p95=177.754 w2v_p95=436.4 abandoned=0
+  [drain] backlog drained after 0.0s
+  [fresh] rate= 100 wqps=100.8 qqps=0.09 q_p95=29113.338 w2v_p95=24236.898 abandoned=1001
+  [drain] backlog drained after 202.3s
+  [fresh] rate= 500 wqps=419.3 qqps=0.04 q_p95=29811.196 w2v_p95=27115.683 abandoned=4189

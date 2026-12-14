@@ -1,0 +1,15 @@
+# Datasets and large local artifacts (downloaded by the scripts)
+data/
+*.fbin
+*.ibin
+*.gt100
+*.npy
+plasmod_data/
+
+# Local tooling and scratch
+tools/
+_to_delete/
+__pycache__/
+video/source/tts/
+video/source/build/
+*.tmp.mp4

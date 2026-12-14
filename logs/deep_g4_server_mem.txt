@@ -1,0 +1,2 @@
+CONTAINER ID   NAME             CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O       PIDS
+13dd344ad78c   plasmod-native   0.37%     600.8MiB / 15.34GiB   3.83%     201MB / 142kB   733kB / 205kB   124

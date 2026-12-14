@@ -1,0 +1,25 @@
+# Lightweight Plasmod image: same Go server as the official Dockerfile, built without the
+# optional C++ Knowhere/FAISS retrieval library and llama.cpp (pure-Go TF-IDF + lexical retrieval).
+FROM golang:1.25-bookworm AS build
+ARG PLASMOD_REF=main
+RUN git clone --depth 1 --branch ${PLASMOD_REF} https://github.com/CodeSoul-co/Plasmod.git /src
+WORKDIR /src
+RUN git rev-parse --short HEAD > /commit.txt && go mod download
+RUN CGO_ENABLED=1 go build -buildvcs=false -trimpath -o /out/plasmod-server ./src/cmd/server
+
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
+COPY --from=build /out/plasmod-server /usr/local/bin/plasmod-server
+COPY --from=build /src/configs /app/configs
+COPY --from=build /commit.txt /app/commit.txt
+WORKDIR /app
+ENV PLASMOD_LISTEN_MODE=split \
+    PLASMOD_MGMT_ADDR=0.0.0.0:9091 \
+    PLASMOD_API_ADDR=0.0.0.0:19530 \
+    PLASMOD_PUBLIC_HOST=127.0.0.1 \
+    PLASMOD_STORAGE=disk \
+    PLASMOD_DATA_DIR=/data \
+    PLASMOD_EMBEDDER=tfidf \
+    PLASMOD_GRPC_ENABLED=0
+EXPOSE 9091 19530
+ENTRYPOINT ["/usr/local/bin/plasmod-server"]

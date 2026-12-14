@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "url": "http://plasmod:19530",
+    "scale": "small",
+    "run": "1011b4d7",
+    "started": "2026-12-11T13:19:25",
+    "health": {
+      "status": "ok"
+    },
+    "admin_url": "http://plasmod:9091",
+    "consistency_mode": {
+      "data_path_active": true,
+      "failed": 0,
+      "last_error": "",
+      "last_sla_breach_ms": 0,
+      "latest_lsn": 0,
+      "max_sla_breach_ms": 0,
+      "mode": "strict_visible",
+      "oldest_pending_ms": 0,
+      "pending": 0,
+      "queue_capacity": 4096,
+      "queue_depth": 0,
+      "retained_entries": 0,
+      "retrying": 0,
+      "sla_breaches": 0,
+      "status": "ok",
+      "supported_modes": [
+        "strict_visible",
+        "bounded_staleness",
+        "eventual_visibility"
+      ],
+      "visible_watermark": 0
+    }
+  },
+  "ingest": {
+    "observation": {
+      "events": 300,
+      "ok": 300,
+      "errors": 0,
+      "error_sample": [],
+      "write_qps": 12.35,
+      "write_latency_ms": {
+        "n": 300,
+        "mean": 633.638,
+        "p50": 696.668,
+        "p95": 1117.469,
+        "p99": 1167.702
+      },
+      "w2v_ms": {
+        "n": 30,
+        "mean": 156.293,
+        "p50": 155.398,
+        "p95": 176.261,
+        "p99": 203.505
+      },
+      "w2v_missing": 0
+    },
+    "tool_result": {
+      "events": 300,
+      "ok": 300,
+      "errors": 0,
+      "error_sample": [],
+      "write_qps": 12.3,
+      "write_latency_ms": {
+        "n": 300,
+        "mean": 635.724,
+        "p50": 673.206,
+        "p95": 1147.518,
+        "p99": 1198.091
+      },
+      "w2v_ms": {
+        "n": 30,
+        "mean": 161.697,
+        "p50": 160.36,
+        "p95": 185.74,
+        "p99": 188.403
+      },
+      "w2v_missing": 0
+    },
+    "memory": {
+      "events": 300,
+      "ok": 300,
+      "errors": 0,
+      "error_sample": [],
+      "write_qps": 13.04,
+      "write_latency_ms": {
+        "n": 300,
+        "mean": 599.252,
+        "p50": 596.808,
+        "p95": 1091.441,
+        "p99": 1140.429
+      },
+      "w2v_ms": {
+        "n": 30,
+        "mean": 155.356,
+        "p50": 146.704,
+        "p95": 190.515,
+        "p99": 198.932
+      },
+      "w2v_missing": 0
+    },
+    "state": {
+      "events": 300,
+      "ok": 300,
+      "errors": 0,
+      "error_sample": [],
+      "write_qps": 14.47,
+      "write_latency_ms": {
+        "n": 300,
+        "mean": 540.784,
+        "p50": 539.239,
+        "p95": 952.303,
+        "p99": 1093.511
+      },
+      "w2v_ms": {
+        "n": 30,
+        "mean": 138.194,
+        "p50": 136.765,
+        "p95": 148.325,
+        "p99": 156.434
+      },
+      "w2v_missing": 0
+    },
+    "artifact": {
+      "events": 300,
+      "ok": 300,
+      "errors": 0,
+      "error_sample": [],
+      "write_qps": 11.6,
+      "write_latency_ms": {
+        "n": 300,
+        "mean": 673.946,
+        "p50": 658.337,
+        "p95": 1325.064,
+        "p99": 1484.688
+      },
+      "w2v_ms": {
+        "n": 30,
+        "mean": 168.202,
+        "p50": 164.171,
+        "p95": 205.712,
+        "p99": 219.115
+      },
+      "w2v_missing": 0
+    },
+    "relation": {
+      "events": 300,
+      "ok": 300,
+      "errors": 0,
+      "error_sample": [],
+      "write_qps": 8.55,
+      "write_latency_ms": {
+        "n": 300,
+        "mean": 915.514,
+        "p50": 897.334,
+        "p95": 1604.732,
+        "p99": 1796.293
+      },
+      "w2v_ms": {
+        "n": 30,
+        "mean": 228.604,
+        "p50": 224.826,
+        "p95": 263.69,
+        "p99": 284.533
+      },
+      "w2v_missing": 0
+    }
+  },
+  "timings_s": {
+    "ingest": 183.7
+  }
+}

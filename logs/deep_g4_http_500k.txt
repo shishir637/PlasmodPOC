@@ -1,0 +1,6 @@
+[plugin] mode=0 (NONE)
+[G4 HTTP] indexed=500000 queries=1000 dim=96
+[G4 http] unloading stale segment=bench.deep
+[G4 http] ingesting 500000 indexed vectors into segment=bench.deep (1 batches)
+[G4 http] batch 1/1 done (500000 vectors)
+[G4 http] ingest done (47329.4 ms total)

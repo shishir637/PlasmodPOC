@@ -1,0 +1,8 @@
+14-12-2026  7:01:38.00 DEEP10M START 
+14-12-2026  7:01:38.11 [1/6] building plasmod:builder from their Dockerfile (C++ Knowhere/FAISS; can take 30-90 min) 
+14-12-2026  7:03:13.57 [2/6] building plasmod:bench (their src/cmd/benchmark tool) 
+14-12-2026  7:03:23.23 [3/6] downloading + preparing DEEP-10M (about 3.9 GB) 
+14-12-2026  7:46:54.66 [4/6] G4 HTTP mode, 500k vectors, 1000 queries 
+14-12-2026  7:48:37.01 [5/6] G3 vector-only (Plasmod retrieval layer), 10M vectors, 10000 queries 
+14-12-2026  8:23:44.16 [6/6] G2 knowhere-build (raw Knowhere HNSW), 10M vectors, 10000 queries 
+14-12-2026  8:50:07.79 DEEP10M DONE 

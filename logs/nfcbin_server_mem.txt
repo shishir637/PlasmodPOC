@@ -1,0 +1,2 @@
+CONTAINER ID   NAME             CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O    PIDS
+c0e680b68c9c   plasmod-nfcbin   0.28%     138MiB / 15.34GiB   0.88%     78.2MB / 2.55MB   0B / 127kB   398

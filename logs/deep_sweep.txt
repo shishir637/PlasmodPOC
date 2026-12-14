@@ -1,0 +1,36 @@
+loaded base=10000000 dim=96 queries=10000 in 30.9s
+[INFO /src/cpp/vendor/src/index/index_factory.cc:55] [KNOWHERE][Create][deepbench] use key HNSW_fp32 to create knowhere index HNSW with version 5
+[INFO /src/cpp/vendor/include/knowhere/comp/thread_pool.h:193] [KNOWHERE][InitGlobalSearchThreadPool][deepbench] Init global search thread pool, size=22
+[INFO /src/cpp/vendor/include/knowhere/comp/thread_pool.h:185] [KNOWHERE][InitGlobalBuildThreadPool][deepbench] Init global build thread pool, size=22
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][deepbench] HNSW build progress: 00%
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][deepbench] HNSW build progress: 10%
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][deepbench] HNSW build progress: 20%
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][deepbench] HNSW build progress: 30%
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][deepbench] HNSW build progress: 40%
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][deepbench] HNSW build progress: 50%
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][deepbench] HNSW build progress: 60%
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][deepbench] HNSW build progress: 70%
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][deepbench] HNSW build progress: 80%
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:172] [KNOWHERE][operator()][deepbench] HNSW build progress: 90%
+[INFO /src/cpp/vendor/src/common/comp/time_recorder.cc:49] [KNOWHERE][PrintTimeRecord][deepbench] Building HNSW cost: graph build (1242079.256997 ms)
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:183] [KNOWHERE][Add][deepbench] there are 224 points can not be reached
+[INFO /src/cpp/vendor/src/common/comp/time_recorder.cc:49] [KNOWHERE][PrintTimeRecord][deepbench] Building HNSW cost: graph repair (6173.234387 ms)
+[INFO /src/cpp/vendor/src/index/hnsw/hnsw.cc:193] [KNOWHERE][Add][deepbench] HNSW built with #points num:10000000 #M:16 #max level:6 #ef_construction:256 #dim:96
+build 1248635 ms
+ef=96 plugin=0 recall@10=0.9418 batch500_qps=3951 all_in_one_qps=13601 serial_qps=1648 mean=0.607ms
+ef=96 plugin=1 recall@10=0.9418 batch500_qps=14400 all_in_one_qps=18598 serial_qps=0 mean=0.000ms
+ef=96 plugin=0 recall@10=0.9418 batch500_qps=14803 all_in_one_qps=17197 serial_qps=2680 mean=0.373ms
+ef=96 plugin=1 recall@10=0.9418 batch500_qps=18720 all_in_one_qps=19726 serial_qps=0 mean=0.000ms
+ef=112 plugin=0 recall@10=0.9518 batch500_qps=14634 all_in_one_qps=14049 serial_qps=2381 mean=0.420ms
+ef=112 plugin=1 recall@10=0.9518 batch500_qps=16543 all_in_one_qps=15843 serial_qps=0 mean=0.000ms
+ef=128 plugin=0 recall@10=0.9591 batch500_qps=11304 all_in_one_qps=12859 serial_qps=2130 mean=0.469ms
+ef=128 plugin=1 recall@10=0.9591 batch500_qps=15674 all_in_one_qps=15475 serial_qps=0 mean=0.000ms
+ef=144 plugin=0 recall@10=0.9645 batch500_qps=11734 all_in_one_qps=13069 serial_qps=1856 mean=0.539ms
+ef=144 plugin=1 recall@10=0.9645 batch500_qps=13156 all_in_one_qps=12866 serial_qps=0 mean=0.000ms
+ef=160 plugin=0 recall@10=0.9690 batch500_qps=10619 all_in_one_qps=11108 serial_qps=1777 mean=0.563ms
+ef=160 plugin=1 recall@10=0.9690 batch500_qps=12531 all_in_one_qps=11995 serial_qps=0 mean=0.000ms
+ef=192 plugin=0 recall@10=0.9758 batch500_qps=9172 all_in_one_qps=9690 serial_qps=1486 mean=0.673ms
+ef=192 plugin=1 recall@10=0.9758 batch500_qps=10462 all_in_one_qps=9882 serial_qps=0 mean=0.000ms
+ef=256 plugin=0 recall@10=0.9840 batch500_qps=6836 all_in_one_qps=7331 serial_qps=1141 mean=0.876ms
+ef=256 plugin=1 recall@10=0.9840 batch500_qps=3762 all_in_one_qps=5398 serial_qps=0 mean=0.000ms
+SWEEP DONE

@@ -1,0 +1,8 @@
+== ingest
+  [ingest] observation  qps=    76.7 p95=174.377 w2v_p95=33.995 err=0
+  [ingest] tool_result  qps=    61.6 p95=225.611 w2v_p95=54.198 err=0
+  [ingest] memory       qps=    69.7 p95=185.951 w2v_p95=32.45 err=0
+  [ingest] state        qps=   165.5 p95=60.366 w2v_p95=11.422 err=0
+  [ingest] artifact     qps=    55.6 p95=213.559 w2v_p95=37.153 err=0
+  [ingest] relation     qps=    47.6 p95=254.329 w2v_p95=62.24 err=0
+wrote /work/results_tuned_ingest_strict.json

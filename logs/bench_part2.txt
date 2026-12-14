@@ -1,0 +1,17 @@
+== modes
+  [modes] strict    qqps=15.85 q_p95=10.173 write_p95=107.333 w2v_p95=109.516
+  [modes] bounded_staleness qqps=15.85 q_p95=13.955 write_p95=1.86 w2v_p95=90.041
+  [modes] eventual  qqps=13.07 q_p95=16.963 write_p95=2.047 w2v_p95=107.787
+== state
+  [state] tool_result->state   {"updates": 200, "state_hit_rate": 1.0, "final_accuracy": 1.0, "avg_query_latency_ms": 34.161}
+  [state] state_update         {"updates": 200, "state_hit_rate": 1.0, "final_accuracy": 1.0, "avg_query_latency_ms": 36.959}
+  [state] artifact_update      {"updates": 200, "hit_rate": 1.0, "avg_query_latency_ms": 1.739}
+  [state] relation_update      {"updates": 200, "edges_reported": 0, "trace_links_parent_rate": 1.0, "avg_query_latency_ms": 2.805}
+== evidence
+  [evidence] objects_only         p50=8.576 p95=15.507 comp={'edges': 0.0, 'versions': 0.0, 'provenance': 0.0, 'proof_trace': 0.0}
+  [evidence] structured_evidence  p50=31.083 p95=68.478 comp={'edges': 0.74, 'versions': 0.74, 'provenance': 1.0, 'proof_trace': 1.0}
+== replay
+  [replay] run1 status=200 scan=0.069s entries=1452
+  [replay] run2 status=200 scan=0.073s entries=1452
+  [replay] run3 status=200 scan=0.070s entries=1452
+wrote /work/results_part2.json

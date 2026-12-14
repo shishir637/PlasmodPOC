@@ -1,0 +1,25 @@
+11-12-2026 18:34:41.73 START 
+11-12-2026 18:34:42.10 Docker OK 
+11-12-2026 18:34:42.38 Building image plasmod:lite (first time takes several minutes) 
+11-12-2026 18:38:06.23 BUILD OK 
+79efd231ebe787a3ba84b9498e54513612e06ce864b4f4b17533b2ff2c304cab
+11-12-2026 18:38:07.52 SERVER HEALTHY 
+11-12-2026 18:38:07.52 Running pyplasmod quickstart 
+11-12-2026 18:38:24.94 Quickstart exit 0 
+11-12-2026 18:38:24.95 Running benchmark (small) 
+11-12-2026 18:49:21.24 RERUN START 
+11-12-2026 18:49:22.31 Benchmark exit 137 
+11-12-2026 18:49:22.51 ALL DONE (container 'plasmod' left running) 
+270f826b8652deb2f79e58630193041a1ac38a864b27652d6d1a97dc52ae2697
+11-12-2026 18:49:24.74 SERVER HEALTHY, running benchmark (small) 
+11-12-2026 19:01:43.01 PART2 START 
+11-12-2026 19:01:43.57 Benchmark exit 137 
+11-12-2026 19:01:43.80 ALL DONE (container 'plasmod' left running) 
+edbf6c91996afbdb977daffd8aa964ed766241a93fcb0ac47694fd3dd7a38444
+11-12-2026 19:01:45.27 part2: modes,state,evidence,replay 
+11-12-2026 19:03:43.32 PART2 DONE 
+11-12-2026 19:03:43.33 TUNED START 
+21b0c421861a7aa045fe63f89bd40c61ecc2e2e42b4a6ccf2cd6c3e77f2ffcad
+11-12-2026 19:03:43.91 tuned: ingest strict 
+11-12-2026 19:04:17.09 tuned: ingest eventual 
+11-12-2026 19:05:09.33 TUNED DONE 

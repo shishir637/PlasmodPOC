@@ -1,0 +1,5 @@
+14-12-2026 10:21:41.10 SWEEP START 
+14-12-2026 10:21:41.10 waiting for the raw-Knowhere run (plasmod-g2) to finish 
+14-12-2026 10:21:41.21 building plasmod:sweep 
+14-12-2026 10:21:42.50 running sweep: one 10M HNSW build, ef 96-256, batches of 500, L2NormSort off/on 
+14-12-2026 10:44:23.61 SWEEP DONE (exit 0) 

@@ -1,0 +1,184 @@
+{
+  "meta": {
+    "url": "http://plasmod-tuned:19530",
+    "scale": "small",
+    "run": "7cbd87b1",
+    "started": "2026-12-11T13:34:18",
+    "health": {
+      "status": "ok"
+    },
+    "admin_url": "http://plasmod-tuned:9091",
+    "consistency_mode": {
+      "data_path_active": true,
+      "failed": 0,
+      "last_error": "main_chain stage 0: Transaction Conflict. Please retry",
+      "last_sla_breach_ms": 0,
+      "latest_lsn": 2347,
+      "max_sla_breach_ms": 0,
+      "mode": "strict_visible",
+      "oldest_pending_ms": 0,
+      "pending": 0,
+      "queue_capacity": 4096,
+      "queue_depth": 0,
+      "retained_entries": 0,
+      "retrying": 0,
+      "sla_breaches": 0,
+      "status": "ok",
+      "supported_modes": [
+        "strict_visible",
+        "bounded_staleness",
+        "eventual_visibility"
+      ],
+      "visible_watermark": 2347
+    }
+  },
+  "ingest": {
+    "observation": {
+      "consistency": "eventual",
+      "concurrency": 16,
+      "events": 300,
+      "ok": 300,
+      "errors": 0,
+      "error_sample": [],
+      "write_qps": 845.06,
+      "write_latency_ms": {
+        "n": 300,
+        "mean": 17.139,
+        "p50": 15.869,
+        "p95": 29.892,
+        "p99": 35.839
+      },
+      "w2v_ms": {
+        "n": 30,
+        "mean": 280.647,
+        "p50": 35.397,
+        "p95": 42.321,
+        "p99": 5253.48
+      },
+      "w2v_missing": 0
+    },
+    "tool_result": {
+      "consistency": "eventual",
+      "concurrency": 16,
+      "events": 300,
+      "ok": 300,
+      "errors": 0,
+      "error_sample": [],
+      "write_qps": 908.5,
+      "write_latency_ms": {
+        "n": 300,
+        "mean": 16.223,
+        "p50": 15.674,
+        "p95": 24.985,
+        "p99": 32.859
+      },
+      "w2v_ms": {
+        "n": 30,
+        "mean": 280.683,
+        "p50": 37.554,
+        "p95": 84.51,
+        "p99": 5099.583
+      },
+      "w2v_missing": 0
+    },
+    "memory": {
+      "consistency": "eventual",
+      "concurrency": 16,
+      "events": 300,
+      "ok": 300,
+      "errors": 0,
+      "error_sample": [],
+      "write_qps": 901.1,
+      "write_latency_ms": {
+        "n": 300,
+        "mean": 16.29,
+        "p50": 15.754,
+        "p95": 25.421,
+        "p99": 29.902
+      },
+      "w2v_ms": {
+        "n": 30,
+        "mean": 258.852,
+        "p50": 38.045,
+        "p95": 46.961,
+        "p99": 4726.497
+      },
+      "w2v_missing": 0
+    },
+    "state": {
+      "consistency": "eventual",
+      "concurrency": 16,
+      "events": 300,
+      "ok": 300,
+      "errors": 0,
+      "error_sample": [],
+      "write_qps": 795.47,
+      "write_latency_ms": {
+        "n": 300,
+        "mean": 18.8,
+        "p50": 17.812,
+        "p95": 32.124,
+        "p99": 38.901
+      },
+      "w2v_ms": {
+        "n": 30,
+        "mean": 149.959,
+        "p50": 18.021,
+        "p95": 29.743,
+        "p99": 2810.75
+      },
+      "w2v_missing": 0
+    },
+    "artifact": {
+      "consistency": "eventual",
+      "concurrency": 16,
+      "events": 300,
+      "ok": 300,
+      "errors": 0,
+      "error_sample": [],
+      "write_qps": 797.18,
+      "write_latency_ms": {
+        "n": 300,
+        "mean": 18.577,
+        "p50": 17.998,
+        "p95": 31.362,
+        "p99": 35.455
+      },
+      "w2v_ms": {
+        "n": 30,
+        "mean": 298.69,
+        "p50": 41.171,
+        "p95": 50.242,
+        "p99": 5512.739
+      },
+      "w2v_missing": 0
+    },
+    "relation": {
+      "consistency": "eventual",
+      "concurrency": 16,
+      "events": 300,
+      "ok": 300,
+      "errors": 0,
+      "error_sample": [],
+      "write_qps": 897.31,
+      "write_latency_ms": {
+        "n": 300,
+        "mean": 16.575,
+        "p50": 15.549,
+        "p95": 27.391,
+        "p99": 30.028
+      },
+      "w2v_ms": {
+        "n": 30,
+        "mean": 335.958,
+        "p50": 41.182,
+        "p95": 88.223,
+        "p99": 6243.282
+      },
+      "w2v_missing": 0
+    }
+  },
+  "timings_s": {
+    "ingest": 50.3
+  }
+}

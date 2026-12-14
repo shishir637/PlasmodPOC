@@ -1,0 +1,11 @@
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+NFCorpus: 3633 docs, 3237 queries, 323 test queries with qrels
+exact search nDCG@10 (test) = 0.3397
+  [HNSW    ] build=669ms batchQPS=2111.65 serialQPS=629.48 recall@10=0.9845 p50=1.0617ms nDCG@10=0.3386
+  [IVF_FLAT] build=558ms batchQPS=2165.57 serialQPS=736.94 recall@10=0.9466 p50=0.9029ms nDCG@10=0.3294
+  [IVF_PQ  ] build=3972ms batchQPS=1737.75 serialQPS=337.7 recall@10=0.874 p50=2.4373ms nDCG@10=0.3255
+  [IVF_SQ8 ] build=588ms batchQPS=2270.51 serialQPS=874.52 recall@10=0.9425 p50=0.7198ms nDCG@10=0.3288
+wrote /work/results_nfcorpus.json
