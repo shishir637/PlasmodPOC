@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "url": "http://plasmod-t75:19530",
+    "scale": "small",
+    "run": "e206b4db",
+    "started": "2026-12-14T09:03:42",
+    "health": {
+      "status": "ok"
+    },
+    "admin_url": "http://plasmod-t75:9091",
+    "read_consistency": "match",
+    "consistency_mode": {
+      "data_path_active": true,
+      "failed": 0,
+      "last_error": "",
+      "last_sla_breach_ms": 0,
+      "latest_lsn": 0,
+      "max_sla_breach_ms": 0,
+      "mode": "strict_visible",
+      "oldest_pending_ms": 0,
+      "pending": 0,
+      "queue_capacity": 4096,
+      "queue_depth": 0,
+      "retained_entries": 0,
+      "retrying": 0,
+      "sla_breaches": 0,
+      "status": "ok",
+      "supported_modes": [
+        "strict_visible",
+        "bounded_staleness",
+        "eventual_visibility"
+      ],
+      "visible_watermark": 0
+    }
+  },
+  "state": {
+    "tool_result->state": {
+      "updates": 200,
+      "state_hit_rate": 1.0,
+      "final_accuracy": 1.0,
+      "avg_query_latency_ms": 9.844,
+      "query_latency": {
+        "n": 40,
+        "mean": 9.844,
+        "p50": 9.368,
+        "p95": 13.326,
+        "p99": 24.874
+      }
+    },
+    "state_update": {
+      "updates": 200,
+      "state_hit_rate": 1.0,
+      "final_accuracy": 1.0,
+      "avg_query_latency_ms": 8.767,
+      "query_latency": {
+        "n": 40,
+        "mean": 8.767,
+        "p50": 8.695,
+        "p95": 11.406,
+        "p99": 13.669
+      }
+    },
+    "artifact_update": {
+      "updates": 200,
+      "hit_rate": 1.0,
+      "avg_query_latency_ms": 1.529,
+      "query_latency": {
+        "n": 40,
+        "mean": 1.529,
+        "p50": 1.533,
+        "p95": 1.812,
+        "p99": 1.887
+      }
+    },
+    "relation_update": {
+      "updates": 200,
+      "edges_reported": 0,
+      "trace_links_parent_rate": 1.0,
+      "avg_query_latency_ms": 2.448
+    }
+  },
+  "timings_s": {
+    "state": 7.3
+  }
+}

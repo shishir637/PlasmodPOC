@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "url": "http://plasmod-t75:19530",
+    "scale": "small",
+    "run": "c6411bc6",
+    "started": "2026-12-14T09:03:26",
+    "health": {
+      "status": "ok"
+    },
+    "admin_url": "http://plasmod-t75:9091",
+    "read_consistency": "match",
+    "consistency_mode": {
+      "data_path_active": true,
+      "failed": 0,
+      "last_error": "",
+      "last_sla_breach_ms": 0,
+      "latest_lsn": 0,
+      "max_sla_breach_ms": 0,
+      "mode": "strict_visible",
+      "oldest_pending_ms": 0,
+      "pending": 0,
+      "queue_capacity": 4096,
+      "queue_depth": 0,
+      "retained_entries": 0,
+      "retrying": 0,
+      "sla_breaches": 0,
+      "status": "ok",
+      "supported_modes": [
+        "strict_visible",
+        "bounded_staleness",
+        "eventual_visibility"
+      ],
+      "visible_watermark": 0
+    }
+  },
+  "modes": [
+    {
+      "mode": "strict",
+      "events": 150,
+      "errors": 0,
+      "query_qps": 61.66,
+      "query_p95_ms": 3.091,
+      "write_p95_ms": 17.38,
+      "w2v_p95_ms": 21.549,
+      "w2v_p50_ms": 13.848,
+      "read_consistency": "strict",
+      "vis_lag_p50_ms": 11.873,
+      "vis_lag_p95_ms": 18.079,
+      "vis_lag_observed": 150,
+      "vis_lag_unseen": 0,
+      "watermark_samples": 973
+    },
+    {
+      "mode": "bounded_staleness",
+      "events": 150,
+      "errors": 0,
+      "query_qps": 62.27,
+      "query_p95_ms": 2.953,
+      "write_p95_ms": 2.094,
+      "w2v_p95_ms": 20.468,
+      "w2v_p50_ms": 12.62,
+      "read_consistency": "bounded_staleness",
+      "vis_lag_p50_ms": 10.413,
+      "vis_lag_p95_ms": 18.379,
+      "vis_lag_observed": 150,
+      "vis_lag_unseen": 0,
+      "watermark_samples": 1016
+    },
+    {
+      "mode": "eventual",
+      "events": 150,
+      "errors": 0,
+      "query_qps": 62.5,
+      "query_p95_ms": 2.975,
+      "write_p95_ms": 2.11,
+      "w2v_p95_ms": 22.404,
+      "w2v_p50_ms": 13.883,
+      "read_consistency": "eventual",
+      "vis_lag_p50_ms": 10.753,
+      "vis_lag_p95_ms": 19.887,
+      "vis_lag_observed": 150,
+      "vis_lag_unseen": 0,
+      "watermark_samples": 1022
+    }
+  ],
+  "timings_s": {
+    "modes": 7.2
+  }
+}

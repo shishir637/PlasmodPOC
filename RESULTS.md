@@ -45,7 +45,7 @@ Eventual-mode writes at the offered rate (8 writers); each successful write queu
 | 100 | 100.8 | 0.09 | 29,113 (30 s timeouts) | 24,237 | 21.3 / 204 |
 | 500 | 419.3 | 0.04 | 29,811 (30 s timeouts) | 27,116 | 24.1 / 246 |
 
-Writes are accepted at the offered rate, but materialization/projection falls behind. Draining about 1,000 queued events took 202 s (about 5 events/s). While a backlog exists, queries block up to the 30 s consistency query timeout. The tuned config was not re-run on this test (see `ABLATION.cmd`).
+Writes are accepted at the offered rate, but materialization/projection falls behind. Draining about 1,000 queued events took 202 s (about 5 events/s). While a backlog exists, queries block up to the 30 s consistency query timeout. Our test also sent every query as a strict read, which waits for all earlier writes to become visible; see E2b for the rerun.
 
 ## E3 — Visibility modes (paper Table 3) — default config, sequential
 
@@ -67,6 +67,46 @@ Same pattern as the paper: strict pays at write time, bounded/eventual acknowled
 | relation update (trace links parent) | 200 | 100 % | 2.8 | 0.451 |
 
 This confirms the paper's 100 % state-accuracy claim. State latency here uses `GET /v1/states` (a scoped list scan); the paper's access path isn't specified, so the latencies aren't directly comparable. The ingest ack reported `edge_count=0`, yet traces did contain the parent link.
+
+## E2b–E4b — Tuned rerun of 7.3–7.5, with visibility lag (`TUNED_7_3_TO_7_5.cmd`, `TUNED_7_3_RERUN.cmd`)
+
+Settings: `PLASMOD_ACTIVE_ALGORITHM=baseline`, `PLASMOD_CONSISTENCY_WORKERS=16`, a fresh server per test.
+
+Two changes to the harness (`poc/plasmod_bench.py`):
+- **Queries now use the same visibility mode as the writes** (`access_consistency` on `/v1/query`). Earlier runs left it unset, so every query was a strict read, which in Plasmod waits until every earlier write is visible. `--read-consistency default` restores the old behaviour.
+- **Visibility lag is measured on the server side.** Each write's ack carries its WAL `lsn`. A background thread polls `GET /v1/admin/consistency-mode` and reads `visible_watermark`, the highest LSN up to which every write is visible. A write's lag is the time from sending it until the watermark covers its LSN. Resolution is about 1–2 ms.
+
+### E2b — Freshness (paper Table 2), eventual writes and reads
+
+| Offered ev/s | Achieved writes/s | Query QPS | Query p50 / p95 ms | Visibility lag p50 / p95 ms | Paper: query p50 / p95, W2V p95, lag p95 ms |
+|---|---|---|---|---|---|
+| 10 | 10.4 | 9.99 | 1.87 / 8.52 | 18.8 / 36.4 | 1.39 / 13.00, 17.95, 19.19 |
+| 100 | 100.8 | 99.90 | 1.44 / 5.08 | 3,143 / 15,405 | 1.68 / 21.29, 204.32, 215.97 |
+| 500 | 331.6 | 215.28 | 1.86 / 11.64 | 24,175 / > 73,043 | 1.92 / 24.06, 246.16, 255.15 |
+
+- Query latency now matches the paper at every rate.
+- Visibility keeps up at 10 writes/s (lag p95 36 ms against 19 ms in the paper) but not above that. At 500 ev/s, 1,713 of 3,316 writes were still not visible 30 s after the run, so the p95 is a lower bound. Draining the backlog took 202 s.
+- This agrees with the tuned strict-ingest run, where 48–166 writes/s became visible.
+- **Write-to-visible by query was not measurable here.** Under 8 concurrent writers, looking a new memory up by ID (`target_object_ids`) often didn't return it for many seconds after the watermark covered it, with both eventual and strict probe reads. Shortening the retrieval flush interval (`PLASMOD_FLUSH_INTERVAL=200ms`) made no difference. The first and diagnostic passes are kept as `results_tuned_fresh_firstpass.json`, `results_tuned_fresh_evprobe.json` and `results_tuned_fresh_flush200_evprobe.json`.
+
+### E3b — Visibility modes (paper Table 3), 150 sequential events per mode
+
+| Mode | Query QPS | Query p95 ms | Write p95 ms | W2V p95 ms | Visibility lag p95 ms | Paper: query p95 / W2V p95 / lag p95 ms |
+|---|---|---|---|---|---|---|
+| strict | 61.66 | 3.09 | 17.4 | 21.5 | 18.1 | 3.35 / 4.57 / 5.04 |
+| bounded_staleness | 62.27 | 2.95 | 2.1 | 20.5 | 18.4 | 2.33 / 4.08 / 3.54 |
+| eventual | 62.50 | 2.98 | 2.1 | 22.4 | 19.9 | 2.42 / 4.29 / 3.54 |
+
+Query p95 matches the paper. Visibility is 4–5× slower than the paper (about 20 ms against 4–5 ms). Query QPS reflects our back-to-back loop, not capacity; the paper's rate of about 5/s suggests paced queries.
+
+### E4b — Dynamic state (paper Table 4), strict
+
+| Update type | Updates | Latest-state hit rate | Avg query ms | Paper avg ms |
+|---|---|---|---|---|
+| tool_result → state | 200 | 100 % | 9.8 | 0.281 |
+| state_update | 200 | 100 % | 8.8 | — |
+| artifact update | 200 | 100 % | 1.5 | 0.510 |
+| relation update | 200 | 100 % | 2.4 | 0.451 |
 
 ## E5 — WAL replay preview (paper Fig. 8)
 
@@ -140,7 +180,8 @@ Two issues found in Plasmod's benchmark tool (`src/cmd/benchmark`), worth report
 2. **Single-query latency on NFCorpus matches the paper** (HNSW 0.20 vs 0.21 ms) once Plasmod's binary interface is used; its JSON API is about 10× slower in batches.
 3. **At 10M vectors and matched recall, speed comes close but falls short:** 67% of the paper's batch throughput and 46% of its serial, on a laptop.
 4. **Agent-native ingest reaches the paper's numbers only with tuning:** about 800–900 writes/s in eventual mode with the `baseline` algorithm and 16 workers, against about 12/s with the shipped defaults.
-5. **Freshness under load (Table 2) didn't hold with the default config:** queries stalled while the server worked through a backlog at 100+ events/s.
+5. **Freshness under load (Table 2) holds for queries but not for visibility.** With tuned settings and non-blocking reads, query latency matches the paper at 10–500 events/s. But new writes only become visible quickly at 10 events/s; at 100+ the background step falls behind by seconds to over a minute. With default settings and strict reads, queries themselves stalled.
+6. **Visibility modes and state behave as the paper describes:** query p95 matches (about 3 ms), the latest state was returned 100% of the time, and visibility is about 4–5× slower than the paper.
 
 ## Files
 
@@ -148,5 +189,5 @@ Two issues found in Plasmod's benchmark tool (`src/cmd/benchmark`), worth report
 - `logs/` — console output and status logs
 - `poc/` — benchmark drivers, Dockerfiles and helper scripts
 - `*.cmd` — Windows launchers; they write new results to the repository root and logs to `logs/`
-- `presentation/Plasmod.pptx` — paper walkthrough plus POC slides (28, 29, 31)
+- `presentation/Plasmod.pptx` — paper walkthrough plus POC slides (28, 29, 31, 35, 37)
 - `video/Plasmod_Explained_POC.mp4` — 3-minute explainer; `video/source/` renders it

@@ -22,6 +22,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import heapq
 import json
 import queue
 import random
@@ -39,6 +40,7 @@ ADMIN_URL = ""
 ADMIN_KEY = ""
 TENANT = "t_bench"
 RUN = uuid.uuid4().hex[:8]
+READ_MATCH = True   # --read-consistency match: queries use the same visibility mode as the writes
 
 WORDS = ("plan tool result memory agent session state artifact deploy test error fix build "
          "query index vector retrieval cache budget report schema user preference dark mode "
@@ -138,17 +140,96 @@ def ingest(ev):
     return _req("POST", "/v1/ingest/events", ev)
 
 
-def query_ids(ws, agent, session, ids, mode="objects_only", qtext="memory", timeout=35.0):
-    return _req("POST", "/v1/query", {
+def _q(body, read):
+    if read and READ_MATCH:
+        body["access_consistency"] = read
+    return body
+
+
+def query_ids(ws, agent, session, ids, mode="objects_only", qtext="memory", timeout=35.0, read=None):
+    return _req("POST", "/v1/query", _q({
         "query_text": qtext, "tenant_id": TENANT, "workspace_id": ws, "agent_id": agent,
         "session_id": session, "requester_agent_id": agent, "target_object_ids": ids,
-        "top_k": 10, "response_mode": mode}, timeout=timeout)
+        "top_k": 10, "response_mode": mode}, read), timeout=timeout)
 
 
-def query_text(ws, agent, session, qtext, mode="objects_only", top_k=10):
-    return _req("POST", "/v1/query", {
+def query_text(ws, agent, session, qtext, mode="objects_only", top_k=10, read=None):
+    return _req("POST", "/v1/query", _q({
         "query_text": qtext, "tenant_id": TENANT, "workspace_id": ws, "agent_id": agent,
-        "session_id": session, "requester_agent_id": agent, "top_k": top_k, "response_mode": mode})
+        "session_id": session, "requester_agent_id": agent, "top_k": top_k, "response_mode": mode}, read))
+
+
+class VisWatcher:
+    """Server-side visibility lag.
+
+    Each accepted write returns its WAL LSN. A background thread polls
+    GET /v1/admin/consistency-mode as fast as it can and reads visible_watermark,
+    the highest LSN up to which every write is visible. A write's visibility lag
+    is the time from sending it until the watermark first covers its LSN. Unlike
+    write-to-visible, this needs no queries from the client.
+    """
+
+    def __init__(self):
+        self.pending = []          # heap of (lsn, t_send)
+        self.lags = []
+        self.lock = threading.Lock()
+        self.stop = threading.Event()
+        self.samples = 0
+        self.errors = 0
+        self.ok = False
+        self.th = threading.Thread(target=self._run, daemon=True)
+
+    def start(self):
+        st, body, _ = _req("GET", "/v1/admin/consistency-mode", timeout=5)
+        self.ok = st == 200 and isinstance(body, dict) and "visible_watermark" in body
+        if self.ok:
+            self.th.start()
+        else:
+            print(f"  [vislag] watermark unavailable (status {st}); visibility lag not measured", flush=True)
+        return self
+
+    def add(self, body, t_send):
+        if not self.ok or not isinstance(body, dict):
+            return
+        lsn = body.get("lsn")
+        if isinstance(lsn, (int, float)) and lsn > 0:
+            with self.lock:
+                heapq.heappush(self.pending, (int(lsn), t_send))
+
+    def _run(self):
+        while not self.stop.is_set():
+            t_a = time.perf_counter()
+            st, body, _ = _req("GET", "/v1/admin/consistency-mode", timeout=10)
+            t_b = time.perf_counter()
+            if st != 200 or not isinstance(body, dict):
+                self.errors += 1
+                time.sleep(0.01)
+                continue
+            self.samples += 1
+            wm = body.get("visible_watermark") or 0
+            t_vis = (t_a + t_b) / 2
+            with self.lock:
+                while self.pending and self.pending[0][0] <= wm:
+                    _, t_send = heapq.heappop(self.pending)
+                    self.lags.append(max(0.0, (t_vis - t_send) * 1000))
+            time.sleep(0.001)
+
+    def finish(self, wait=30.0):
+        """Let remaining writes become visible (up to `wait` s), then stop."""
+        deadline = time.perf_counter() + wait
+        while self.ok and time.perf_counter() < deadline:
+            with self.lock:
+                if not self.pending:
+                    break
+            time.sleep(0.01)
+        self.stop.set()
+        if self.th.is_alive():
+            self.th.join(timeout=15)
+        with self.lock:
+            unseen = len(self.pending)
+        return {"vis_lag_p50_ms": pct(self.lags, 50), "vis_lag_p95_ms": pct(self.lags, 95),
+                "vis_lag_observed": len(self.lags), "vis_lag_unseen": unseen,
+                "watermark_samples": self.samples}
 
 
 def has_obj(resp, oid):
@@ -158,11 +239,11 @@ def has_obj(resp, oid):
     return oid in s
 
 
-def wait_visible(ws, agent, session, mem_id, t_send, timeout=10.0):
+def wait_visible(ws, agent, session, mem_id, t_send, timeout=10.0, read=None):
     """Poll until the derived memory is returned by /v1/query. Returns W2V ms or None."""
     deadline = t_send + timeout
     while time.perf_counter() < deadline:
-        st, body, _ = query_ids(ws, agent, session, [mem_id])
+        st, body, _ = query_ids(ws, agent, session, [mem_id], read=read)
         if st == 200 and has_obj(body, mem_id):
             return (time.perf_counter() - t_send) * 1000
         time.sleep(0.002)
@@ -204,6 +285,8 @@ def exp_ingest(n_per_type, conc, w2v_samples, consistency="strict"):
 
 
 # ---------------------------------------------------------------- E2 freshness
+MEM_TYPES = {"user_message", "tool_result", "memory_write_requested"}
+
 def exp_fresh(rates, duration, writers):
     out = []
     kinds = ["observation", "tool_result", "memory", "state", "artifact"]
@@ -229,7 +312,12 @@ def exp_fresh(rates, duration, writers):
                 if st == 200:
                     with lock:
                         wlat.append(dt)
+                        probe_n[0] += 1
+                        take = ev["event"]["event_type"] in MEM_TYPES and probe_n[0] % probe_every == 0
+                    vw.add(body, t_send)
                     q.put((f"mem_{eid}", t_send))
+                    if take:
+                        pq.put((f"mem_{eid}", t_send))
                 else:
                     with lock:
                         werr[0] += 1
@@ -245,15 +333,32 @@ def exp_fresh(rates, duration, writers):
                     mem_id, t_send = q.get(timeout=0.1)
                 except queue.Empty:
                     continue
-                st, body, dt = query_ids(ws, agent, session, [mem_id], qtext=text(3))
+                st, body, dt = query_ids(ws, agent, session, [mem_id], qtext=text(3), read="eventual")
                 qlat.append(dt)
-                if st == 200 and has_obj(body, mem_id):
-                    w2v.append((time.perf_counter() - t_send) * 1000)
-                else:
-                    v = wait_visible(ws, agent, session, mem_id, t_send, timeout=5)
+
+        def prober():
+            # write-to-visible on a sample of memory-producing writes, off the query path:
+            # repeat the query until the new memory is returned
+            while not (stop.is_set() and pq.empty()):
+                try:
+                    mem_id, t_send = pq.get(timeout=0.1)
+                except queue.Empty:
+                    continue
+                # strict read: returns once the write is visible (eventual reads can keep
+                # serving an older view for many seconds under concurrent writes)
+                v = wait_visible(ws, agent, session, mem_id, t_send, timeout=20, read="strict")
+                with lock:
                     if v is not None:
                         w2v.append(v)
+                    else:
+                        w2v_miss[0] += 1
 
+        vw = VisWatcher().start()
+        pq: queue.Queue = queue.Queue()
+        probe_n, w2v_miss = [0], [0]
+        probe_every = max(1, int(rate * duration / 3 / 40))   # ~40 probes per rate (3/5 of writes make memories)
+        probers = [threading.Thread(target=prober, daemon=True) for _ in range(4)]
+        [t.start() for t in probers]
         c = threading.Thread(target=consumer, daemon=True)
         ws_threads = [threading.Thread(target=writer, daemon=True) for _ in range(writers)]
         t0 = time.perf_counter()
@@ -263,6 +368,8 @@ def exp_fresh(rates, duration, writers):
         stop.set()
         [t.join() for t in ws_threads]
         c.join(timeout=60)
+        t_qdone = time.perf_counter()
+        [t.join(timeout=25) for t in probers]
         pending = q.qsize()
         abandon = True
         while not q.empty():
@@ -272,11 +379,13 @@ def exp_fresh(rates, duration, writers):
                 break
         wall = time.perf_counter() - t0
         row = {"offered_rate": rate, "achieved_write_qps": round(len(wlat) / duration, 2), "write_errors": werr[0],
-               "query_qps": round(len(qlat) / wall, 2), "query_p50_ms": pct(qlat, 50), "query_p95_ms": pct(qlat, 95),
+               "query_qps": round(len(qlat) / (t_qdone - t0), 2), "query_p50_ms": pct(qlat, 50), "query_p95_ms": pct(qlat, 95),
                "w2v_p95_ms": pct(w2v, 95), "w2v_p50_ms": pct(w2v, 50), "writes": len(wlat), "queries": len(qlat),
                "queries_abandoned": pending, "query_timeouts_30s": sum(1 for x in qlat if x > 29000),
-               "w2v_observed": len(w2v)}
+               "w2v_observed": len(w2v), "w2v_not_visible_20s": w2v_miss[0], "read_consistency": "eventual" if READ_MATCH else "server default"}
+        row.update(vw.finish())
         out.append(row)
+        print(f"  [fresh] vis_lag_p95={row['vis_lag_p95_ms']} unseen={row['vis_lag_unseen']}", flush=True)
         print(f"  [fresh] rate={rate:4d} wqps={row['achieved_write_qps']} qqps={row['query_qps']} "
               f"q_p95={row['query_p95_ms']} w2v_p95={row['w2v_p95_ms']} abandoned={pending}", flush=True)
         drain(ws, agent, session)
@@ -301,6 +410,7 @@ def exp_modes(n):
         ws, agent, session = f"ws_md_{RUN}_{mode}", "agent_md", "sess_md"
         wlat, qlat, w2v = [], [], []
         errs = 0
+        vw = VisWatcher().start()
         t0 = time.perf_counter()
         for i in range(n):
             ev, eid = make_event(random.choice(["observation", "tool_result", "memory"]), ws, agent, session, i,
@@ -311,18 +421,20 @@ def exp_modes(n):
                 errs += 1
                 continue
             wlat.append(dt)
-            v = wait_visible(ws, agent, session, f"mem_{eid}", t_send)
+            vw.add(body, t_send)
+            v = wait_visible(ws, agent, session, f"mem_{eid}", t_send, read=mode)
             if v is not None:
                 w2v.append(v)
-            st, body, qd = query_text(ws, agent, session, text(3))
+            st, body, qd = query_text(ws, agent, session, text(3), read=mode)
             qlat.append(qd)
         wall = time.perf_counter() - t0
         row = {"mode": mode, "events": n, "errors": errs, "query_qps": round(len(qlat) / wall, 2),
                "query_p95_ms": pct(qlat, 95), "write_p95_ms": pct(wlat, 95), "w2v_p95_ms": pct(w2v, 95),
-               "w2v_p50_ms": pct(w2v, 50)}
+               "w2v_p50_ms": pct(w2v, 50), "read_consistency": mode if READ_MATCH else "server default"}
+        row.update(vw.finish())
         out.append(row)
         print(f"  [modes] {mode:9s} qqps={row['query_qps']} q_p95={row['query_p95_ms']} "
-              f"write_p95={row['write_p95_ms']} w2v_p95={row['w2v_p95_ms']}", flush=True)
+              f"write_p95={row['write_p95_ms']} w2v_p95={row['w2v_p95_ms']} vis_lag_p95={row['vis_lag_p95_ms']}", flush=True)
     return out
 
 
@@ -471,14 +583,20 @@ def main():
     ap.add_argument("--ingest-consistency", default="strict", choices=["strict", "bounded_staleness", "eventual"])
     ap.add_argument("--concurrency", type=int, default=0)
     ap.add_argument("--only", default="ingest,fresh,modes,state,replay,evidence")
+    ap.add_argument("--read-consistency", default="match", choices=["match", "default"],
+                    help="match: queries in the freshness/modes tests use the writes' visibility mode; "
+                         "default: queries use the server default (strict), as in our first runs")
     a = ap.parse_args()
+    global READ_MATCH
+    READ_MATCH = a.read_consistency == "match"
     URL, ADMIN_KEY, ADMIN_URL = a.url.rstrip("/"), a.admin_key, a.admin_url.rstrip("/")
     s = SCALES[a.scale]
     st, body, _ = _req("GET", "/healthz")
     if st != 200:
         sys.exit(f"server not healthy at {URL}: {st} {body}")
     res = {"meta": {"url": URL, "scale": a.scale, "run": RUN, "started": time.strftime("%Y-%m-%dT%H:%M:%S"),
-                    "health": body, "admin_url": ADMIN_URL}}
+                    "health": body, "admin_url": ADMIN_URL,
+                    "read_consistency": a.read_consistency}}
     st, cfg, _ = _req("GET", "/v1/admin/consistency-mode")
     res["meta"]["consistency_mode"] = cfg
     only = set(a.only.split(","))

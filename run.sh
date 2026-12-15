@@ -5,6 +5,7 @@
 #   ./run.sh quickstart   build plasmod:lite, start it, run Plasmod's pyplasmod quickstart      (~5 min)
 #   ./run.sh agent        agent-native benchmarks (paper §7.2-7.6) on plasmod:lite              (~25 min)
 #   ./run.sh tuned        ingest benchmark with the tuned config (baseline algorithm, 16 workers) (~2 min)
+#   ./run.sh tuned75      freshness, visibility modes and state (paper §7.3-7.5), tuned config   (~10 min)
 #   ./run.sh full         build Plasmod's full image (native C++ vector library) + benchmark tool (30-90 min)
 #   ./run.sh nfcorpus     NFCorpus retrieval benchmark, JSON API and binary RPC (paper Table 1)  (~5 min)
 #   ./run.sh deep-prep    download and prepare DEEP-10M (about 3.9 GB)                            (~20-40 min)
@@ -71,6 +72,20 @@ case "${1:-}" in
     done
     docker rm -f plasmod-tuned >/dev/null
     ;;
+  tuned75)
+    need_image plasmod:lite quickstart
+    for t in fresh modes state; do
+      docker rm -f plasmod-t75 >/dev/null 2>&1 || true
+      docker run -d --name plasmod-t75 --network "$NET" -e PLASMOD_ACTIVE_ALGORITHM=baseline \
+        -e PLASMOD_CONSISTENCY_WORKERS=16 plasmod:lite >/dev/null
+      sleep 8
+      docker run --rm --network "$NET" -v "$ROOT:/work" python:3.12-slim python -u /work/poc/plasmod_bench.py \
+        --url http://plasmod-t75:19530 --admin-url http://plasmod-t75:9091 --scale small --only "$t" \
+        --out "/work/results_tuned_$t.json" | tee "logs/bench_tuned_$t.txt"
+      docker logs plasmod-t75 > "logs/plasmod_tuned_${t}_server.txt" 2>&1
+    done
+    docker rm -f plasmod-t75 >/dev/null 2>&1 || true
+    ;;
   full)
     echo "building plasmod:builder from Plasmod's Dockerfile (log: logs/deep_build_builder.txt; 30-90 min)"
     docker build --target builder -t plasmod:builder https://github.com/CodeSoul-co/Plasmod.git#main \
@@ -110,5 +125,5 @@ case "${1:-}" in
     echo "stopped"
     ;;
   *)
-    sed -n '2,14p' "$0"; exit 1 ;;
+    sed -n '2,15p' "$0"; exit 1 ;;
 esac

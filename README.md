@@ -42,13 +42,15 @@ The paper claims that this design gives large speed-ups over existing vector dat
 | NFCorpus HNSW batch queries per second | 77,180 | 23,759 (binary RPC) · 2,112 (JSON API) |
 | DEEP-10M at matched recall | 23,367 batch / 4,661 serial QPS at recall 0.954 | 15,674 batch / 2,130 serial QPS at recall 0.959 |
 | Agent-native ingest (observations) | 841 writes/s | 845 writes/s tuned · about 12 writes/s with shipped defaults |
+| Freshness at 10 / 500 writes/s: query p95 · visibility lag p95 | 13 / 24 ms · 19 / 255 ms | 8.5 / 11.6 ms · 36 ms / over 73 s (tuned) |
+| Visibility modes: query p95 · visibility lag p95 | 2.3–3.4 ms · 3.5–5.0 ms | 3.0–3.1 ms · 18–20 ms (tuned) |
 | Latest state returned after updates | 100% | 100% |
 
 In short:
 - **Retrieval quality reproduces** on both benchmarks.
 - **Single-query latency on NFCorpus matches the paper** once Plasmod's binary interface is used.
 - **At 10 million vectors and matched recall, speed reached 67% of the paper's batch throughput and 46% of its single-query throughput**, on a laptop.
-- **Agent-native ingest matches the paper only with tuning.** Freshness under heavy write load did not hold with the default configuration.
+- **Queries stay fast under load, but new writes don't become visible fast enough.** With tuned settings, query latency matches the paper at 10–500 writes/s. But visibility only keeps up at 10 writes/s; at 100+ the backlog grows to seconds or more than a minute.
 
 Full tables, settings and caveats are in [RESULTS.md](RESULTS.md).
 Tested on Windows 11 with Docker Desktop 29.9.3 (WSL2 backend, 22 CPUs, 16 GB of memory for Docker), against Plasmod commit `fc76a62`.
@@ -81,6 +83,7 @@ Run them in this order: later steps reuse the images that earlier steps build.
 | Build a light Plasmod server, start it, run its quickstart | – | `RUN_PLASMOD_DOCKER.cmd` ¹ | `./run.sh quickstart` | ~5 min |
 | Agent-native: ingest by type, freshness, visibility modes, state, evidence, log replay | §7.2–7.6 | ¹ then `PART2_AND_TUNED.cmd` | `./run.sh agent` | ~25 min |
 | Ingest with the tuned config (baseline algorithm, 16 workers) | Fig. 7 | included in `PART2_AND_TUNED.cmd` | `./run.sh tuned` | ~2 min |
+| Freshness, visibility modes and state with the tuned config, including visibility lag | §7.3–7.5 | `TUNED_7_3_TO_7_5.cmd` | `./run.sh tuned75` | ~10 min |
 | Build Plasmod's full image with its native vector library, and its benchmark tool | – | `DEEP10M_BENCH.cmd` ² | `./run.sh full` | 30–90 min |
 | NFCorpus retrieval: 4 index types, JSON API and binary RPC | Table 1 | `NFCORPUS_BENCH.cmd`, `NFCORPUS_BINARY.cmd` | `./run.sh nfcorpus` | ~5 min |
 | Download and prepare DEEP-10M (3.9 GB) | – | included in ² | `./run.sh deep-prep` | 20–40 min |
@@ -167,7 +170,7 @@ On Windows PowerShell, write `${PWD}\poc` in place of `$PWD/poc`. Edit `poc/vsco
 │       └── prep_deep10m.py    downloads and prepares DEEP-10M
 ├── results/                   our raw JSON results
 ├── logs/                      our console and status logs
-├── presentation/Plasmod.pptx  paper walkthrough with our POC results (slides 28, 29 and 31)
+├── presentation/Plasmod.pptx  paper walkthrough with our POC results (slides 28, 29, 31, 35 and 37)
 └── video/                     3-minute explainer and the scripts that render it
 ```
 

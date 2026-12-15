@@ -1,0 +1,5 @@
+== modes
+  [modes] strict    qqps=61.66 q_p95=3.091 write_p95=17.38 w2v_p95=21.549 vis_lag_p95=18.079
+  [modes] bounded_staleness qqps=62.27 q_p95=2.953 write_p95=2.094 w2v_p95=20.468 vis_lag_p95=18.379
+  [modes] eventual  qqps=62.5 q_p95=2.975 write_p95=2.11 w2v_p95=22.404 vis_lag_p95=19.887
+wrote /work/results_tuned_modes.json

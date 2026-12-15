@@ -1,0 +1,11 @@
+== fresh
+  [fresh] vis_lag_p95=36.401 unseen=0
+  [fresh] rate=  10 wqps=10.4 qqps=9.99 q_p95=8.519 w2v_p95=19521.929 abandoned=0
+  [drain] backlog drained after 0.0s
+  [fresh] vis_lag_p95=15404.745 unseen=0
+  [fresh] rate= 100 wqps=100.8 qqps=99.9 q_p95=5.081 w2v_p95=19524.555 abandoned=0
+  [drain] backlog drained after 0.0s
+  [fresh] vis_lag_p95=73042.763 unseen=1713
+  [fresh] rate= 500 wqps=331.6 qqps=215.28 q_p95=11.635 w2v_p95=5176.831 abandoned=0
+  [drain] backlog drained after 201.5s
+wrote /work/results_tuned_fresh.json

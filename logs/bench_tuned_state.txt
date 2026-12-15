@@ -1,0 +1,6 @@
+== state
+  [state] tool_result->state   {"updates": 200, "state_hit_rate": 1.0, "final_accuracy": 1.0, "avg_query_latency_ms": 9.844}
+  [state] state_update         {"updates": 200, "state_hit_rate": 1.0, "final_accuracy": 1.0, "avg_query_latency_ms": 8.767}
+  [state] artifact_update      {"updates": 200, "hit_rate": 1.0, "avg_query_latency_ms": 1.529}
+  [state] relation_update      {"updates": 200, "edges_reported": 0, "trace_links_parent_rate": 1.0, "avg_query_latency_ms": 2.448}
+wrote /work/results_tuned_state.json

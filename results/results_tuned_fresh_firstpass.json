@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "url": "http://plasmod-t75:19530",
+    "scale": "small",
+    "run": "f284147a",
+    "started": "2026-12-14T08:57:52",
+    "health": {
+      "status": "ok"
+    },
+    "admin_url": "http://plasmod-t75:9091",
+    "read_consistency": "match",
+    "consistency_mode": {
+      "data_path_active": true,
+      "failed": 0,
+      "last_error": "",
+      "last_sla_breach_ms": 0,
+      "latest_lsn": 0,
+      "max_sla_breach_ms": 0,
+      "mode": "strict_visible",
+      "oldest_pending_ms": 0,
+      "pending": 0,
+      "queue_capacity": 4096,
+      "queue_depth": 0,
+      "retained_entries": 0,
+      "retrying": 0,
+      "sla_breaches": 0,
+      "status": "ok",
+      "supported_modes": [
+        "strict_visible",
+        "bounded_staleness",
+        "eventual_visibility"
+      ],
+      "visible_watermark": 0
+    }
+  },
+  "fresh": [
+    {
+      "offered_rate": 10,
+      "achieved_write_qps": 10.4,
+      "write_errors": 0,
+      "query_qps": 7.12,
+      "query_p50_ms": 1.246,
+      "query_p95_ms": 3.496,
+      "w2v_p95_ms": 5010.331,
+      "w2v_p50_ms": 5003.164,
+      "writes": 104,
+      "queries": 104,
+      "queries_abandoned": 0,
+      "query_timeouts_30s": 0,
+      "w2v_observed": 21,
+      "read_consistency": "eventual",
+      "vis_lag_p50_ms": 35.542,
+      "vis_lag_p95_ms": 111.008,
+      "vis_lag_observed": 104,
+      "vis_lag_unseen": 0,
+      "watermark_samples": 6579
+    },
+    {
+      "offered_rate": 100,
+      "achieved_write_qps": 100.8,
+      "write_errors": 0,
+      "query_qps": 67.14,
+      "query_p50_ms": 1.363,
+      "query_p95_ms": 2.141,
+      "w2v_p95_ms": 5009.54,
+      "w2v_p50_ms": 5004.48,
+      "writes": 1008,
+      "queries": 1008,
+      "queries_abandoned": 0,
+      "query_timeouts_30s": 0,
+      "w2v_observed": 81,
+      "read_consistency": "eventual",
+      "vis_lag_p50_ms": 4923.396,
+      "vis_lag_p95_ms": 17339.229,
+      "vis_lag_observed": 1008,
+      "vis_lag_unseen": 0,
+      "watermark_samples": 12698
+    },
+    {
+      "offered_rate": 500,
+      "achieved_write_qps": 331.6,
+      "write_errors": 0,
+      "query_qps": 197.59,
+      "query_p50_ms": 1.857,
+      "query_p95_ms": 5.083,
+      "w2v_p95_ms": 9756.71,
+      "w2v_p50_ms": 9734.361,
+      "writes": 3316,
+      "queries": 3316,
+      "queries_abandoned": 0,
+      "query_timeouts_30s": 0,
+      "w2v_observed": 72,
+      "read_consistency": "eventual",
+      "vis_lag_p50_ms": 14359.284,
+      "vis_lag_p95_ms": 40722.896,
+      "vis_lag_observed": 1137,
+      "vis_lag_unseen": 2179,
+      "watermark_samples": 17328
+    }
+  ],
+  "timings_s": {
+    "fresh": 323.1
+  }
+}
