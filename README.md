@@ -133,15 +133,3 @@ On Windows PowerShell, write `${PWD}\poc` in place of `$PWD/poc`. Edit `poc/vsco
 
   `--transport binary` uses Plasmod's binary RPC endpoints instead of JSON.
 - **DEEP-10M** (`poc/deep10m/deepbench.go`) indexes 10 million vectors once through Plasmod's retrieval layer. It then sweeps the HNSW search width, measures batches of 500 with and without Plasmod's L2NormSort query reordering, and reports recall@10 against the official ground truth.
-
----
-
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| `docker pull adamwerw/plasmod:v1.0` fails with "no matching manifest for linux/amd64" | The published image has no x86-64 build. Use the launchers, which build images from source. |
-| `pip.exe` or `go.exe` "blocked by an Application Control policy" on Windows | Run everything in Docker, as the launchers do; nothing needs to run directly on Windows. |
-| Queries take 30 s and time out during the freshness test | The 100 and 500 events/s stages build a backlog. Restart the server before other tests (the launchers do). |
-| A DEEP-10M run stops early, or the machine starts swapping | Give Docker at least 12 GB of memory and close other heavy applications. |
-| The first DEEP-10M measurement is much slower than later ones | The first pass over a freshly built 10M index is several times slower; the sweep driver warms up and repeats. |
